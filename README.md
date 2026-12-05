@@ -1,4 +1,4 @@
-# Musify
+# musify.
 
 **A modern music experience for a legendary handheld.**
 
