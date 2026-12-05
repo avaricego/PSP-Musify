@@ -1,84 +1,236 @@
 # Musify
 
-A music player for the Sony PSP with a modern streaming-app look: dark theme, green accent, album art everywhere.
+**A modern music experience for a legendary handheld.**
+
+Musify is a Spotify-inspired offline music player for the Sony PlayStation Portable (PSP), featuring a modern dark interface, green accents, dynamic album artwork, and advanced playback functionality designed for legacy hardware.
+
+**Current Version:** v1.9.3 — First Public Release
+
+This release marks the completion of the private beta development phase and the first public release of Musify.
 
 ## Features
 
-- **Home**: quick tiles (Liked Songs, Shuffle all, recently played albums), album and artist carousels
-- **Search**: on-screen keyboard with ABC / abc and a symbols page (#+=); finds artists, albums and songs as you type
-- **Your Library**: Playlists, Liked Songs, Albums, Artists, Songs
-- **Playlists**: create, rename and delete playlists; add songs from anywhere with SELECT → *Add to playlist*; remove or reorder songs (saved as `.m3u` files, so other players can use them too)
-- **Now Playing** tab: big album art, progress bar, shuffle, repeat (all / one), like
-- **Lyrics**: press △ in Now Playing to show synced lyrics next to the player (from an `.lrc` file with the same name as the MP3)
-- **Mini player** that takes its colour from the current album art
-- **Crossfade** (Settings → 1–12 s): the next song fades in while the current one fades out
-- **Equalizer** (Settings → Equalizer): presets (Bass Boost, Rock, Pop, Hip-Hop, Electronic, Jazz, Vocal) or your own bass / mid / treble
-- **Sleep timer**: 15 min – 1 h 30, or "end of this song"; the music fades out, then pauses
-- **Queue**: SELECT → *Play next* / *Add to queue* on any song; see and edit the queue from Now Playing (SELECT → Queue)
-- **Settings** (gear on Home): crossfade, equalizer, sleep timer, pause on headphone unplug
-- Pauses automatically when you unplug your headphones or earphones
-- Remembers your liked songs, recent albums, shuffle/repeat and the last song (resumes where you stopped)
-- Fast startup after the first scan (tags are cached)
-- Streams MP3s directly, so songs start instantly; VBR files show the right length and seek correctly
-- Proper text for ’ “ ” – … é ñ ü and similar characters
+### Interface and Music Library
 
-## Install
+- **Home** — Quick access to Liked Songs, Shuffle All, recently played albums, album carousels, and artist carousels.
+- **Search** — Built-in on-screen keyboard with uppercase, lowercase, numeric, and special character layouts. Search for songs, albums, and artists as you type.
+- **Your Library** — Browse playlists, liked songs, albums, artists, and individual tracks.
+- **Dynamic Mini Player** — Automatically adapts its background color to the current album artwork.
+- **Album Artwork** — Supports embedded MP3 artwork and external album cover images.
 
-1. Copy the `PSP` folder from the zip to the root of your Memory Stick (merge it with the existing one):
-   `ms0:/PSP/GAME/Musify/EBOOT.PBP` (on PSP Go internal storage: `ef0:/PSP/GAME/Musify/EBOOT.PBP`)
-2. Put MP3s anywhere under `ms0:/MUSIC` or `ef0:/MUSIC` (subfolders are fine).
-3. Optional: a `cover.jpg` / `folder.jpg` in an album folder is used as the album art; otherwise the art embedded in the MP3 is used.
-4. Start **Musify** from the Game menu. The first scan reads every file's tags; later starts are quick.
+### Music Playback
 
-Requires a PSP that runs homebrew (custom firmware).
+- **Now Playing** — Dedicated playback screen with large album artwork, progress bar, shuffle, repeat, and like controls.
+- **Crossfade** — Adjustable transitions from 1 to 12 seconds between tracks.
+- **Equalizer** — Bass Boost, Rock, Pop, Hip-Hop, Electronic, Jazz, and Vocal presets, with customizable bass, mid, and treble settings.
+- **Sleep Timer** — Automatically fades out and pauses playback after 15 minutes to 1 hour and 30 minutes, or at the end of the current song.
+- **Playback Queue** — Add songs to the queue, play songs next, and manage upcoming tracks.
+- **Synced Lyrics** — Display synchronized lyrics using local `.lrc` files.
+- **Headphone Detection** — Automatically pauses playback when headphones or earphones are disconnected.
+- **Resume Playback** — Remembers the last played track and playback position.
+- **Shuffle and Repeat** — Supports shuffle, repeat all, and repeat one.
+
+### Playlists and Personalization
+
+- Create, rename, and delete custom playlists.
+- Add songs to playlists from the song context menu.
+- Remove and reorder tracks within playlists.
+- Automatically generated playlist artwork.
+- Persistent Liked Songs and recently played albums.
+- Playlists are saved in the standard `.m3u` format for compatibility with other music players.
+
+### Performance and Optimization
+
+- Cached music metadata for faster startup after the initial library scan.
+- Direct MP3 decoding without loading entire tracks into memory.
+- Support for variable bitrate (VBR) MP3 files with accurate duration and seeking.
+- Persistent playback preferences and user settings.
+- Fully offline operation with no account or internet connection required.
+
+## Installation
+
+### Requirements
+
+- Sony PlayStation Portable (PSP), including PSP Go.
+- Custom firmware capable of running homebrew applications.
+- MP3 music files.
+
+### Installation Steps
+
+1. Download the latest release from the **Releases** section.
+2. Extract the ZIP archive.
+3. Copy the `PSP` folder to the root of your Memory Stick or PSP Go internal storage. Merge it with the existing folder if prompted.
+4. Make sure the application is located at:
+
+   **Memory Stick:**  
+   `ms0:/PSP/GAME/Musify/EBOOT.PBP`
+
+   **PSP Go internal storage:**  
+   `ef0:/PSP/GAME/Musify/EBOOT.PBP`
+
+5. Place your MP3 files inside `ms0:/MUSIC` or `ef0:/MUSIC`. Subfolders are supported.
+6. Launch **Musify** from the PSP Game menu.
+
+The first launch scans your music library and reads the metadata of each MP3 file. Subsequent launches are faster thanks to the local library cache.
+
+### Album Artwork
+
+Musify supports external album artwork named `cover.jpg` or `folder.jpg` inside an album folder. If neither file is available, embedded MP3 artwork is used.
 
 ## Controls
 
-| Button | Everywhere | Now Playing tab |
+| Button | General Navigation | Now Playing |
 |---|---|---|
-| D-pad / analog | Move | ←/→ seek (tap 10 s, hold to keep seeking); ↑ repeat mode (↑/↓ scroll lyrics) |
-| ✕ | Open / play | Play / pause |
-| ○ | Back | Hide lyrics / back to the previous tab |
-| △ | – | Show / hide lyrics |
-| □ | Shuffle play (album, artist, playlist); delete (search) | Shuffle on/off |
-| L / R | Switch tabs (Home, Search, Your Library, Now Playing) | Tap: switch tabs · Hold: previous / next song |
-| SELECT | Song menu: like, add to playlist, go to album/artist (on a playlist: rename / delete) | Song menu |
-| START | Play / pause | Play / pause |
+| D-pad / Analog Stick | Navigate | Left/Right: seek; Up: repeat mode; Up/Down: scroll lyrics |
+| ✕ | Select / Play | Play / Pause |
+| ○ | Back | Hide lyrics / Return to previous tab |
+| △ | — | Show / Hide lyrics |
+| □ | Shuffle play / Delete in search | Toggle shuffle |
+| L / R | Switch tabs | Tap: switch tabs; Hold: previous / next track |
+| SELECT | Open context menu | Open song menu |
+| START | Play / Pause | Play / Pause |
 
-### Lyrics
-Put an `.lrc` file next to the song with the same name, e.g. `Sunburn.mp3` + `Sunburn.lrc`.
-Timed lyrics (`[01:23.45] line`) scroll and highlight with the music; plain text files are shown as-is
-(scroll with ↑/↓). UTF-8 and Windows-1252 files both work.
+## Search Keyboard
 
-In **Your Library**, press ↑ to reach the filter chips, then ←/→ to switch. Under **Playlists**, choose *Create playlist*, type a name and press START.
+The built-in search keyboard includes the following layouts and controls:
 
-On the **Search** keyboard: the bottom row has **ABC/abc**, **123** (numbers), **space**, **del** and **#+=** (common symbols; press again for **more**). SELECT also switches ABC / abc, □ deletes. Search ignores upper/lower case.
+- **ABC / abc** — Switch between uppercase and lowercase letters.
+- **123** — Numeric keyboard.
+- **#+=** — Common special characters. Select again to access additional symbols.
+- **Space** — Insert a space.
+- **Del** — Delete the previous character.
 
-## Files it writes (next to the EBOOT)
+Press SELECT to switch between uppercase and lowercase letters, or press □ to delete a character.
 
-- `library.cache` – cached tags (safe to delete; forces a rescan)
-- `liked.txt` – your liked songs
-- `playlists/*.m3u` – your playlists
-- `recent.txt`, `state.txt` – recent albums, last song, shuffle/repeat
+Search is case-insensitive and supports songs, albums, and artists.
 
-## Building
+## Lyrics
 
-Needs the [PSPDEV toolchain](https://github.com/pspdev/pspdev) (includes SDL2, SDL2_ttf, SDL2_image).
+To display lyrics, place an `.lrc` file alongside its corresponding MP3 file using the same filename.
 
-```
+Example:
+
+- `Sunburn.mp3`
+- `Sunburn.lrc`
+
+Timed lyrics using the `[01:23.45]` timestamp format automatically scroll and highlight during playback.
+
+Untimed lyrics can be scrolled manually using the directional buttons.
+
+UTF-8 and Windows-1252 lyric files are supported.
+
+Press △ on the Now Playing screen to show or hide lyrics.
+
+## Playlist Management
+
+Navigate to **Your Library** and press Up to access the category filters. Use Left and Right to switch between categories.
+
+To create a playlist:
+
+1. Open the Playlists category.
+2. Select **Create playlist**.
+3. Enter a playlist name.
+4. Press START to confirm.
+
+Press SELECT on a song to access playlist options, queue management, and Liked Songs.
+
+Existing playlists can be renamed, deleted, or reordered using the context menu.
+
+## Settings
+
+Access Settings using the gear icon on the Home screen.
+
+Available settings include:
+
+- Crossfade duration
+- Equalizer presets and custom adjustments
+- Sleep timer
+- Automatic pause on headphone disconnect
+
+## Application Data
+
+Musify stores its application data locally alongside `EBOOT.PBP`.
+
+| File | Description |
+|---|---|
+| `library.cache` | Cached music metadata for faster library loading |
+| `liked.txt` | Saved liked songs |
+| `playlists/*.m3u` | User-created playlists |
+| `recent.txt` | Recently played albums |
+| `state.txt` | Last played track and playback state |
+
+Deleting `library.cache` is safe and will force Musify to rebuild its music library during the next launch.
+
+## Building from Source
+
+### PSP Build
+
+The project requires the [PSPDEV toolchain](https://github.com/pspdev/pspdev), including SDL2, SDL2_ttf, and SDL2_image.
+
+```bash
 psp-cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
-The same code builds on a desktop with SDL2 for testing (`cmake -B build-desktop && cmake --build build-desktop`,
-then `./musify <music folder> <data folder>`; keys: arrows, Z = ✕, X = ○, A = □, S = △, Q/W = L/R, Enter = START, C = SELECT).
+### Desktop Build
 
-`tools/make_icons.py` draws the icons and `tools/embed.py` embeds fonts and icons into `src/assets_gen.h`.
+Musify can also be built on a desktop environment using SDL2 for development and testing.
+
+```bash
+cmake -B build-desktop
+cmake --build build-desktop
+```
+
+Run the desktop application:
+
+```bash
+./musify <music_folder> <data_folder>
+```
+
+### Desktop Controls
+
+| Keyboard | PSP Button |
+|---|---|
+| Arrow keys | D-pad |
+| Z | ✕ |
+| X | ○ |
+| A | □ |
+| S | △ |
+| Q | L |
+| W | R |
+| Enter | START |
+| C | SELECT |
+
+### Development Tools
+
+- `tools/make_icons.py` — Generates application icons.
+- `tools/embed.py` — Embeds fonts and icons into `src/assets_gen.h`.
+
+## Version History
+
+### v1.9.3 — First Public Release
+
+- Completion of the private beta development phase.
+- Initial public source code release.
+- First publicly available PSP homebrew build.
+
+Previous beta versions were used exclusively for private development and testing and are not included in this repository.
 
 ## Credits
 
-- MP3 decoding: [minimp3](https://github.com/lieff/minimp3) (CC0)
-- Font: [Figtree](https://github.com/erikdkennedy/figtree) (SIL Open Font License, see `assets/OFL.txt`)
-- SDL2, SDL2_ttf, SDL2_image, libjpeg, libpng, FreeType from PSPDEV
+- **MP3 Decoding:** [minimp3](https://github.com/lieff/minimp3) — CC0.
+- **Font:** [Figtree](https://github.com/erikdkennedy/figtree) — SIL Open Font License. See `assets/OFL.txt`.
+- **Libraries:** SDL2, SDL2_ttf, SDL2_image, libjpeg, libpng, and FreeType, provided through PSPDEV.
+- Developed with AI-assisted programming and tested on real PSP hardware.
 
-Not affiliated with any streaming service.
+## Disclaimer
+
+Musify is an independent, unofficial PSP homebrew application. It is not affiliated with, endorsed by, or sponsored by Spotify, Sony Interactive Entertainment, or any other streaming service.
+
+Musify plays locally stored music files and does not connect to Spotify servers or provide online music streaming.
+
+All trademarks belong to their respective owners.
+
+---
+
+**Musify — Bringing a modern music experience to the PSP.**
